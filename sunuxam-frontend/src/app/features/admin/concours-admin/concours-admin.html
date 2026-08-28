@@ -1,0 +1,126 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Gestion des concours</h2>
+  <button class="btn btn-primary" (click)="ouvrirCreation()">+ Nouveau concours</button>
+</div>
+
+<div class="card mb-4" *ngIf="showForm">
+  <div class="card-body">
+    <h5 class="card-title">{{ modeEdition ? 'Modifier' : 'Créer' }} un concours</h5>
+    <form (ngSubmit)="enregistrer()">
+      <div class="mb-3">
+        <label class="form-label">Titre</label>
+        <input type="text" class="form-control" [(ngModel)]="titre" name="titre" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" [(ngModel)]="description" name="description" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Date limite</label>
+          <input type="date" class="form-control" [(ngModel)]="dateLimite" name="dateLimite" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Date de délibération</label>
+          <input type="date" class="form-control" [(ngModel)]="dateDeliberation" name="dateDeliberation" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success me-2">{{ modeEdition ? 'Modifier' : 'Créer' }}</button>
+      <button type="button" class="btn btn-secondary" (click)="annuler()">Annuler</button>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center">Chargement...</div>
+
+<table class="table table-hover" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Date limite</th>
+      <th>Délibération</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let concours of concoursListe">
+      <td>{{ concours.titre }}</td>
+      <td>{{ concours.dateLimite }}</td>
+      <td>{{ concours.dateDeliberation }}</td>
+      <td>
+        <span class="badge" [class.bg-success]="concours.resultatsPublies" [class.bg-secondary]="!concours.resultatsPublies">
+          {{ concours.resultatsPublies ? 'Publié' : 'En cours' }}
+        </span>
+      </td>
+      <td>
+        <button class="btn btn-warning btn-sm me-1" (click)="ouvrirEdition(concours)">Modifier</button>
+        <button class="btn btn-info btn-sm me-1" (click)="gererEpreuves(concours)">Épreuves</button>
+        <button class="btn btn-outline-warning btn-sm me-1"
+                (click)="publierResultats(concours.id)"
+                [disabled]="concours.resultatsPublies">
+          Publier résultats
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="supprimer(concours.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Panneau de gestion des épreuves -->
+<div class="card mt-4" *ngIf="concoursSelectionne">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="card-title mb-0">Épreuves de : {{ concoursSelectionne.titre }}</h5>
+      <div>
+        <button class="btn btn-primary btn-sm me-2" (click)="ouvrirCreationEpreuve()">+ Épreuve</button>
+        <button class="btn btn-secondary btn-sm" (click)="fermerEpreuves()">Fermer</button>
+      </div>
+    </div>
+
+    <form (ngSubmit)="enregistrerEpreuve()" *ngIf="showEpreuveForm" class="mb-3">
+      <div class="row">
+        <div class="col-md-4 mb-2">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-control" [(ngModel)]="epreuveNom" name="epreuveNom" required>
+        </div>
+        <div class="col-md-3 mb-2">
+          <label class="form-label">Coefficient</label>
+          <input type="number" class="form-control" [(ngModel)]="epreuveCoefficient" name="epreuveCoefficient" step="0.5" required>
+        </div>
+        <div class="col-md-3 mb-2">
+          <label class="form-label">Durée (min)</label>
+          <input type="number" class="form-control" [(ngModel)]="epreuveDureeMinutes" name="epreuveDureeMinutes" required>
+        </div>
+        <div class="col-md-2 mb-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-success w-100">{{ epreuveModeEdition ? 'Modifier' : 'Ajouter' }}</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm mt-2" (click)="annulerEpreuve()">Annuler</button>
+    </form>
+
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Coefficient</th>
+          <th>Durée</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let epreuve of epreuves">
+          <td>{{ epreuve.nom }}</td>
+          <td>{{ epreuve.coefficient }}</td>
+          <td>{{ epreuve.dureeMinutes }} min</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-1" (click)="ouvrirEditionEpreuve(epreuve)">Modifier</button>
+            <button class="btn btn-danger btn-sm" (click)="supprimerEpreuve(epreuve.id)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="epreuves.length === 0" class="text-muted">Aucune épreuve pour ce concours.</div>
+  </div>
+</div>

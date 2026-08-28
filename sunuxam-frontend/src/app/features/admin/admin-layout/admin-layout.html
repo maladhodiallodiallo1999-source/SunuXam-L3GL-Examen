@@ -1,0 +1,21 @@
+<div class="d-flex" style="min-height: 100vh;">
+  <nav class="bg-dark text-white p-3" style="width: 250px;">
+    <h4 class="mb-4">SunuXam Admin</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item mb-2">
+        <a routerLink="/admin/users" class="nav-link text-white">Utilisateurs</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/admin/concours" class="nav-link text-white">Concours</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/admin/candidatures" class="nav-link text-white">Candidatures</a>
+      </li>
+    </ul>
+    <button class="btn btn-outline-light btn-sm mt-4" (click)="logout()">Déconnexion</button>
+  </nav>
+
+  <main class="flex-grow-1 p-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>

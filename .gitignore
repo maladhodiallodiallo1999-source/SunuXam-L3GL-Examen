@@ -1,0 +1,20 @@
+﻿# Java / Maven
+target/
+*.class
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Uploads (données utilisateurs, pas du code)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db

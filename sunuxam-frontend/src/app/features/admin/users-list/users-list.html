@@ -1,0 +1,73 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Gestion des utilisateurs</h2>
+  <button class="btn btn-primary" (click)="ouvrirCreation()">+ Nouvel utilisateur</button>
+</div>
+
+<div class="card mb-4" *ngIf="showForm">
+  <div class="card-body">
+    <h5 class="card-title">{{ modeEdition ? 'Modifier' : 'Créer' }} un utilisateur</h5>
+    <form (ngSubmit)="enregistrer()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-control" [(ngModel)]="nom" name="nom" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-control" [(ngModel)]="prenom" name="prenom" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" [(ngModel)]="email" name="email" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Téléphone</label>
+          <input type="text" class="form-control" [(ngModel)]="telephone" name="telephone" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Rôle</label>
+        <select class="form-select" [(ngModel)]="role" name="role" required>
+          <option value="CANDIDAT">CANDIDAT</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-success me-2">{{ modeEdition ? 'Modifier' : 'Créer' }}</button>
+      <button type="button" class="btn btn-secondary" (click)="annuler()">Annuler</button>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center">Chargement...</div>
+
+<table class="table table-hover" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>Email</th>
+      <th>Téléphone</th>
+      <th>Rôle</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.nom }}</td>
+      <td>{{ user.prenom }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.telephone }}</td>
+      <td>
+        <span class="badge" [class.bg-primary]="user.role === 'ADMIN'" [class.bg-secondary]="user.role === 'CANDIDAT'">
+          {{ user.role }}
+        </span>
+      </td>
+      <td>
+        <button class="btn btn-warning btn-sm me-1" (click)="ouvrirEdition(user)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="supprimer(user.id)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

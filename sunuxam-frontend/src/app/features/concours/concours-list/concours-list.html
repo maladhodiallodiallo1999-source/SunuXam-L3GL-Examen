@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Concours disponibles</h2>
+    <div *ngIf="authService.isLoggedIn()">
+      <span class="me-3">{{ authService.getCurrentUser()?.prenom }}</span>
+      <button class="btn btn-outline-danger btn-sm" (click)="logout()">Déconnexion</button>
+    </div>
+    <a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="btn btn-primary btn-sm">Se connecter</a>
+  </div>
+
+  <div *ngIf="loading" class="text-center">Chargement...</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div class="row" *ngIf="!loading">
+    <div class="col-md-4 mb-4" *ngFor="let concours of concoursListe">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ concours.titre }}</h5>
+          <p class="card-text">{{ concours.description }}</p>
+          <p class="text-muted small">
+            Date limite : {{ concours.dateLimite }}<br>
+            Délibération : {{ concours.dateDeliberation }}
+          </p>
+          <span class="badge mb-3" [class.bg-success]="concours.resultatsPublies" [class.bg-secondary]="!concours.resultatsPublies">
+            {{ concours.resultatsPublies ? 'Résultats publiés' : 'En cours' }}
+          </span>
+
+          <a *ngIf="authService.isLoggedIn()" [routerLink]="['/candidature/deposer', concours.id]" class="btn btn-primary mt-auto">
+            Postuler
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && concoursListe.length === 0" class="alert alert-info">
+    Aucun concours disponible pour le moment.
+  </div>
+</div>

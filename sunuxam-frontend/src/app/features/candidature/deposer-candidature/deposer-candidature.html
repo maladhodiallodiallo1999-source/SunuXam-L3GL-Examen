@@ -1,0 +1,27 @@
+<div class="container mt-5" style="max-width: 600px;">
+  <h2 class="mb-4">Déposer ma candidature</h2>
+
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <form (ngSubmit)="onSubmit()" *ngIf="!successMessage">
+    <div class="mb-3">
+      <label class="form-label">CV (PDF)</label>
+      <input type="file" class="form-control" accept=".pdf" (change)="onFileSelected($event, 'cv')" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Photo d'identité</label>
+      <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event, 'photo')" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Diplôme (PDF)</label>
+      <input type="file" class="form-control" accept=".pdf" (change)="onFileSelected($event, 'diplome')" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+      {{ loading ? 'Envoi en cours...' : 'Déposer ma candidature' }}
+    </button>
+  </form>
+</div>

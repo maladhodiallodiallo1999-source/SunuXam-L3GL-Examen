@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mes candidatures</h2>
+    <a routerLink="/concours" class="btn btn-outline-primary btn-sm">Voir les concours</a>
+  </div>
+
+  <div *ngIf="loading" class="text-center">Chargement...</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && candidatures.length === 0" class="alert alert-info">
+    Vous n'avez déposé aucune candidature pour le moment.
+  </div>
+
+  <table class="table table-hover" *ngIf="!loading && candidatures.length > 0">
+    <thead>
+      <tr>
+        <th>Concours</th>
+        <th>Statut</th>
+        <th>Résultat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let candidature of candidatures">
+        <td>{{ candidature.concoursTitre }}</td>
+        <td>
+          <span class="badge" [ngClass]="statutBadgeClass(candidature.statut)">
+            {{ candidature.statut }}
+          </span>
+        </td>
+        <td>
+          <span *ngIf="candidature.resultat" class="badge"
+                [class.bg-success]="candidature.resultat === 'ADMIS'"
+                [class.bg-warning]="candidature.resultat === 'LISTE_ATTENTE'">
+            {{ candidature.resultat === 'ADMIS' ? 'Admis' : 'Liste d\'attente' }}
+          </span>
+          <span *ngIf="!candidature.resultat" class="text-muted">Résultats non publiés</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
